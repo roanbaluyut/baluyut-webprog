@@ -1,4 +1,4 @@
-import wflogo from '../assets/wireframe logo.png';
+import wflogo from '../assets/images/wireframe logo.png';
 
 const Footer = () => {
   return (

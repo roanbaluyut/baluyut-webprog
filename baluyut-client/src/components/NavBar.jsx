@@ -1,10 +1,14 @@
 import { NavLink } from 'react-router-dom';
-import wflogo from '../assets/wireframe logo.png';
+import wflogo from '../assets/images/wireframe logo.png';
 
-const links = [
+const pageLink = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Articles', to: '/articles' },
+];
+
+const authLink = [
+  { label: 'Sign In', to: '/auth/signin' },
 ];
 
 const navLinkClassName = ({ isActive }) =>
@@ -18,7 +22,7 @@ const navLinkClassName = ({ isActive }) =>
 const NavBar = () => {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-zinc-100/95 bg-zinc-900 backdrop-blur">
-      <div className="flex w-full items-center justify-between px-4 py-4 md:px-6 lg:px-8">
+      <div className="grid grid-cols-3 items-center px-4 py-4 md:px-6 lg:px-8">
         <NavLink to="/" className="flex items-center justify-start gap-3">
           <div className="space-y-0.5">
             <img
@@ -29,15 +33,28 @@ const NavBar = () => {
           </div>
         </NavLink>
 
-        <nav className="hidden items-center justify-end gap-2 md:flex">
-          {links.map((link) => (
+        <nav className="flex justify-center items-center md:flex">
+          {pageLink.map((pageLink) => (
             <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
+              key={pageLink.to}
+              to={pageLink.to}
+              end={pageLink.to === '/'}
               className={navLinkClassName}
             >
-              {link.label}
+              {pageLink.label}
+            </NavLink>
+          ))}
+        </nav>
+        
+        <nav className="flex justify-end items-center gap-2 md:flex">
+          {authLink.map((authLink) => (
+            <NavLink
+              key={authLink.to}
+              to={authLink.to}
+              end={authLink.to === '/'}
+              className={navLinkClassName}
+            >
+              {authLink.label}
             </NavLink>
           ))}
         </nav>
