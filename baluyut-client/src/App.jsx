@@ -1,13 +1,13 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
 // HomePage Structure
-import Layout from './assets/layouts/Layout';
+import Layout from './layouts/Layout';
 import HomePage from './pages/LandingPages/HomePage';
 import AboutPage from './pages/LandingPages/AboutPage';
 import ArticlePage from './pages/LandingPages/ArticlePage';
 import ArticleListPage from './pages/LandingPages/ArticleListPage';
 
-import AuthLayout from './assets/layouts/AuthLayout';
+import AuthLayout from './layouts/AuthLayout';
 import SignInPage from './pages/AuthPages/SignInPage';
 import SignUpPage from './pages/AuthPages/SignUpPage';
 

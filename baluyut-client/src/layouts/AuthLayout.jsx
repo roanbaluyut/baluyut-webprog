@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import wfbanner from '../images/wireframe auth.png';
+import wfbanner from '../assets/images/wireframe auth.png';
 
 const AuthLayout = () => {
   return (
