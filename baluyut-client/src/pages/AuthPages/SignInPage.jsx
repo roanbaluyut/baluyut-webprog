@@ -57,7 +57,7 @@ const SignInPage = () => {
           </button>
         </div>
 
-        <Link to="/" className="block">
+        <Link to="/dashboard" className="block">
           <Button type="submit" variant="primary" className={actionButtonClassName}>
             Log In
           </Button>
