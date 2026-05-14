@@ -1,5 +1,7 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import Button from '../../components/Button';
+import { createUser } from '../../services/UserService';
 
 const inputClasses =
   'mt-2 w-full rounded-xl border border-zinc-300 bg-zinc-100 px-4 py-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-zinc-50';
@@ -7,6 +9,29 @@ const inputClasses =
 const actionButtonClassName = 'w-full rounded-xl py-3 text-[11px] tracking-[0.2em]';
 
 const SignUpPage = () => {
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [form, setForm] = useState({
+    firstName: '', lastName: '', age: '', gender: '',
+    contactNumber: '', email: '', username: '',
+    password: '', address: '', type: 'viewer', isActive: true,
+  });
+
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      await createUser(form);
+      navigate('/auth/signin');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Registration failed. Please try again.');
+    }
+  };
+
   return (
     <div className="w-full rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
       <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
@@ -17,60 +42,91 @@ const SignUpPage = () => {
         Create your account using the same monochrome wireframe language used across the site.
       </p>
 
-      <form className="mt-8 space-y-5">
+      {error && (
+        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+          {error}
+        </div>
+      )}
+
+      <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+
+        {/* First + Last Name */}
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="first-name" className="text-sm font-medium text-zinc-700">
-              First Name
-            </label>
-            <input
-              id="first-name"
-              type="text"
-              placeholder="Placeholder"
-              className={inputClasses}
-            />
+            <label htmlFor="first-name" className="text-sm font-medium text-zinc-700">First Name</label>
+            <input id="first-name" name="firstName" type="text"
+              placeholder="Placeholder" onChange={handleChange}
+              className={inputClasses} required />
           </div>
-
           <div>
-            <label htmlFor="last-name" className="text-sm font-medium text-zinc-700">
-              Last Name
-            </label>
-            <input
-              id="last-name"
-              type="text"
-              placeholder="Placeholder"
-              className={inputClasses}
-            />
+            <label htmlFor="last-name" className="text-sm font-medium text-zinc-700">Last Name</label>
+            <input id="last-name" name="lastName" type="text"
+              placeholder="Placeholder" onChange={handleChange}
+              className={inputClasses} required />
           </div>
         </div>
 
-        <div>
-          <label htmlFor="signup-email" className="text-sm font-medium text-zinc-700">
-            Email Address
-          </label>
-          <input
-            id="signup-email"
-            type="email"
-            placeholder="Placeholder"
-            autoComplete="email"
-            className={inputClasses}
-          />
+        {/* Age + Gender */}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="age" className="text-sm font-medium text-zinc-700">Age</label>
+            <input id="age" name="age" type="text"
+              placeholder="Placeholder" onChange={handleChange}
+              className={inputClasses} required />
+          </div>
+          <div>
+            <label htmlFor="gender" className="text-sm font-medium text-zinc-700">Gender</label>
+            <select id="gender" name="gender" onChange={handleChange}
+              className={inputClasses} required>
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
         </div>
 
+        {/* Contact + Email */}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="contact" className="text-sm font-medium text-zinc-700">Contact Number</label>
+            <input id="contact" name="contactNumber" type="text"
+              placeholder="Placeholder" onChange={handleChange}
+              className={inputClasses} required />
+          </div>
+          <div>
+            <label htmlFor="signup-email" className="text-sm font-medium text-zinc-700">Email Address</label>
+            <input id="signup-email" name="email" type="email"
+              placeholder="Placeholder" autoComplete="email"
+              onChange={handleChange} className={inputClasses} required />
+          </div>
+        </div>
+
+        {/* Username */}
         <div>
-          <label htmlFor="signup-password" className="text-sm font-medium text-zinc-700">
-            Password
-          </label>
-          <input
-            id="signup-password"
-            type="password"
-            placeholder="Placeholder"
-            autoComplete="new-password"
-            className={inputClasses}
-          />
+          <label htmlFor="username" className="text-sm font-medium text-zinc-700">Username</label>
+          <input id="username" name="username" type="text"
+            placeholder="Placeholder" onChange={handleChange}
+            className={inputClasses} required />
+        </div>
+
+        {/* Password */}
+        <div>
+          <label htmlFor="signup-password" className="text-sm font-medium text-zinc-700">Password</label>
+          <input id="signup-password" name="password" type="password"
+            placeholder="Placeholder" autoComplete="new-password"
+            onChange={handleChange} className={inputClasses} required />
           <p className="mt-2 text-xs leading-5 text-zinc-500">
             It must be a combination of minimum 8 letters, numbers, and symbols.
           </p>
+        </div>
+
+        {/* Address */}
+        <div>
+          <label htmlFor="address" className="text-sm font-medium text-zinc-700">Address</label>
+          <input id="address" name="address" type="text"
+            placeholder="Placeholder" onChange={handleChange}
+            className={inputClasses} required />
         </div>
 
         <Button type="submit" variant="primary" className={actionButtonClassName}>
@@ -81,11 +137,9 @@ const SignUpPage = () => {
           <Button type="button" variant="secondary" className={actionButtonClassName}>
             Continue with Google
           </Button>
-
           <Button type="button" variant="secondary" className={actionButtonClassName}>
             Continue with Apple
           </Button>
-
         </div>
 
       </form>

@@ -46,6 +46,12 @@ const dashboardNavItems = [
     to: "/dashboard/users",
     icon: PeopleIcon,
   },
+  {
+    label: "Articles",
+    title: "Dashboard",
+    to: "/dashboard/dasharticles",
+    icon: ArticleIcon,
+  },
 ];
 
 const openedMixin = (theme) => ({
@@ -155,6 +161,11 @@ const DashLayout = () => {
   const pageTitle = getPageTitle(location.pathname);
   const navigate = useNavigate();
 
+  const type = location.state?.type;
+  if (location.pathname === '/dashboard/users' && type && type !== 'admin') {
+      return <Navigate to="/dashboard" state={location.state} />;
+  }
+
   const handleDrawerOpen = () => {
     setOpen(true);
   };
@@ -235,11 +246,17 @@ const DashLayout = () => {
           <Divider />
 
           <List>
-            {dashboardNavItems.map((item) => (
+            {dashboardNavItems
+            .filter(item => 
+                (item.to !== '/dashboard/users' && item.to !== '/dashboard/articles') 
+                || type === 'admin'
+            )
+            .map((item) => (
               <ListItem key={item.to} disablePadding sx={{ display: "block" }}>
                 <ListItemButton
                   component={Link}
                   to={item.to}
+                  state={location.state} 
                   selected={location.pathname === item.to}
                   sx={{
                     minHeight: 48,

@@ -15,6 +15,7 @@ import DashboardLayout from './layouts/DashboardLayout';
 import DashboardPage from './pages/DashboardPages/DashboardPage';
 import ReportsPage from './pages/DashboardPages/ReportsPage';
 import UsersPage from './pages/DashboardPages/UsersPage';
+import DashArticleListPage from './pages/DashboardPages/DashboardArticleListPage';
 
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -71,6 +72,10 @@ const routes = [
       {
         path: "users",
         element: <UsersPage />,
+      },
+      {
+        path: "dasharticles",
+        element: <DashArticleListPage />,
       },
     ],
   },
