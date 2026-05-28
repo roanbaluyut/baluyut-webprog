@@ -1,0 +1,6 @@
+baluyut-server/.env
+baluyut-server/node_modules
+baluyut-client/.env
+baluyut-client/node_modules
+baluyut-client/src/assets/article-content.js
+baluyut-client/src/assets/users-content.ts
